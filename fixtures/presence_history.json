@@ -1,0 +1,370 @@
+{
+ "cl-01": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 137,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 940,
+   "card_filled_percent": 71
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 98,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 932,
+   "card_filled_percent": 77
+  }
+ },
+ "cl-02": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 14,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1679,
+   "card_filled_percent": 70
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 0,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1675,
+   "card_filled_percent": 70
+  }
+ },
+ "cl-03": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 12,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1434,
+   "card_filled_percent": 57
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 0,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1414,
+   "card_filled_percent": 60
+  }
+ },
+ "cl-04": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 10,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 929,
+   "card_filled_percent": 80
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 10,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 910,
+   "card_filled_percent": 81
+  }
+ },
+ "cl-05": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 66,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 923,
+   "card_filled_percent": 75
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 41,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 913,
+   "card_filled_percent": 83
+  }
+ },
+ "cl-06": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 15,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 933,
+   "card_filled_percent": 72
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 10,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 923,
+   "card_filled_percent": 80
+  }
+ },
+ "cl-07": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 99,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 929,
+   "card_filled_percent": 73
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 76,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 915,
+   "card_filled_percent": 74
+  }
+ },
+ "cl-08": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 24,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 932,
+   "card_filled_percent": 74
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 0,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 923,
+   "card_filled_percent": 80
+  }
+ },
+ "cl-09": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 4,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1600,
+   "card_filled_percent": 66
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 2,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1581,
+   "card_filled_percent": 70
+  }
+ },
+ "cl-10": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 32,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 904,
+   "card_filled_percent": 64
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 26,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 901,
+   "card_filled_percent": 73
+  }
+ },
+ "cl-11": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 12,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 933,
+   "card_filled_percent": 74
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 1,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 915,
+   "card_filled_percent": 75
+  }
+ },
+ "cl-12": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 44,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 913,
+   "card_filled_percent": 67
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 29,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 898,
+   "card_filled_percent": 71
+  }
+ },
+ "cl-13": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 19,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 911,
+   "card_filled_percent": 84
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 17,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 903,
+   "card_filled_percent": 86
+  }
+ },
+ "cl-14": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 35,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 886,
+   "card_filled_percent": 73
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 12,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 876,
+   "card_filled_percent": 80
+  }
+ },
+ "cl-15": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 10,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 928,
+   "card_filled_percent": 81
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 1,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 922,
+   "card_filled_percent": 83
+  }
+ },
+ "cl-16": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 46,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 917,
+   "card_filled_percent": 69
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 26,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 909,
+   "card_filled_percent": 71
+  }
+ },
+ "cl-17": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 37,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1629,
+   "card_filled_percent": 75
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 19,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1612,
+   "card_filled_percent": 79
+  }
+ },
+ "cl-18": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 2,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1556,
+   "card_filled_percent": 75
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 0,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1543,
+   "card_filled_percent": 77
+  }
+ },
+ "cl-19": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 33,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 911,
+   "card_filled_percent": 73
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 11,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 892,
+   "card_filled_percent": 80
+  }
+ },
+ "cl-20": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 42,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 889,
+   "card_filled_percent": 66
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 31,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 871,
+   "card_filled_percent": 70
+  }
+ },
+ "cl-21": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 34,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1523,
+   "card_filled_percent": 69
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 17,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 1512,
+   "card_filled_percent": 77
+  }
+ },
+ "cl-22": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 12,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 926,
+   "card_filled_percent": 70
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 0,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 907,
+   "card_filled_percent": 71
+  }
+ },
+ "cl-23": {
+  "before": {
+   "date": "2026-07-26",
+   "reviews_unanswered": 37,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 927,
+   "card_filled_percent": 73
+  },
+  "after": {
+   "date": "2026-08-20",
+   "reviews_unanswered": 14,
+   "visibility_top10": 0,
+   "visibility_outside_top20": 919,
+   "card_filled_percent": 76
+  }
+ }
+}

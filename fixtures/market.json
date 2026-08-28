@@ -1,0 +1,47 @@
+{
+  "lab-1": {
+    "radius_m": 1250.0,
+    "residents": 57534.0,
+    "resident_users": 8.77,
+    "average_check": 3625.23,
+    "employees": 31789.0,
+    "employee_users": 1.58,
+    "employee_average_check": 3747.33,
+    "market_value_overall": 66814702.0,
+    "market_value_realized": 53699442.0,
+    "market_value_available": 13115260.0,
+    "leader_users_percent": 0.08010404123064147,
+    "collected_at": "2026-08-20T09:00:00+03:00",
+    "_note": "переходов и действий по месяцам в API нет — они только в кабинете Яндекс Бизнеса"
+  },
+  "lab-2": {
+    "radius_m": 1250.0,
+    "residents": 62625.0,
+    "resident_users": 8.43,
+    "average_check": 2852.43,
+    "employees": 8715.0,
+    "employee_users": 1.46,
+    "employee_average_check": 2925.63,
+    "market_value_overall": 100331810.0,
+    "market_value_realized": 44327754.0,
+    "market_value_available": 56004056.0,
+    "leader_users_percent": 0.08010404123064147,
+    "collected_at": "2026-08-20T09:00:00+03:00",
+    "_note": "переходов и действий по месяцам в API нет — они только в кабинете Яндекс Бизнеса"
+  },
+  "lab-3": {
+    "radius_m": 1250.0,
+    "residents": 51972.0,
+    "resident_users": 7.67,
+    "average_check": 2847.39,
+    "employees": 0.0,
+    "employee_users": 0.0,
+    "employee_average_check": 0.0,
+    "market_value_overall": 68304902.0,
+    "market_value_realized": 57348693.0,
+    "market_value_available": 10956209.0,
+    "leader_users_percent": 0.08010404123064147,
+    "collected_at": "2026-08-20T09:00:00+03:00",
+    "_note": "переходов и действий по месяцам в API нет — они только в кабинете Яндекс Бизнеса"
+  }
+}

@@ -1,0 +1,444 @@
+<title>Диагноз ЛабКомфорт</title>
+<style>
+  :root {
+    --bg-canvas: #f6f5fa;
+    --bg-surface: #ffffff;
+    --bg-quiet: #f0eef5;
+    --text-primary: #1d1d1f;
+    --text-secondary: rgba(61, 60, 67, 0.66);
+    --text-tertiary: rgba(61, 60, 67, 0.46);
+    --stroke: #dad8e2;
+    --stroke-quiet: #e8e6ef;
+    --accent: #fa6520;
+    --accent-deep: #d04808;
+    --accent-wash: rgba(250, 101, 32, 0.08);
+    --accent-wash-strong: rgba(250, 101, 32, 0.16);
+    --bad: #ff3b30;
+    --bad-wash: rgba(255, 59, 48, 0.08);
+    --good: #1f8a3b;
+    --link: #513dd7;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg-canvas: #18171d;
+      --bg-surface: #221f28;
+      --bg-quiet: #1e1c24;
+      --text-primary: #f2f0f4;
+      --text-secondary: rgba(230, 227, 235, 0.66);
+      --text-tertiary: rgba(230, 227, 235, 0.44);
+      --stroke: #38353f;
+      --stroke-quiet: #2c2a33;
+      --accent: #ff8a4d;
+      --accent-deep: #ffb088;
+      --accent-wash: rgba(255, 138, 77, 0.12);
+      --accent-wash-strong: rgba(255, 138, 77, 0.2);
+      --bad: #ff6259;
+      --bad-wash: rgba(255, 98, 89, 0.12);
+      --good: #4fd873;
+      --link: #9a8cff;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg-canvas: #18171d;
+    --bg-surface: #221f28;
+    --bg-quiet: #1e1c24;
+    --text-primary: #f2f0f4;
+    --text-secondary: rgba(230, 227, 235, 0.66);
+    --text-tertiary: rgba(230, 227, 235, 0.44);
+    --stroke: #38353f;
+    --stroke-quiet: #2c2a33;
+    --accent: #ff8a4d;
+    --accent-deep: #ffb088;
+    --accent-wash: rgba(255, 138, 77, 0.12);
+    --accent-wash-strong: rgba(255, 138, 77, 0.2);
+    --bad: #ff6259;
+    --bad-wash: rgba(255, 98, 89, 0.12);
+    --good: #4fd873;
+    --link: #9a8cff;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: Raleway, system-ui, -apple-system, sans-serif;
+    font-weight: 500;
+    line-height: 1.6;
+    padding: 56px 24px 96px;
+  }
+
+  .page { max-width: 720px; margin: 0 auto; }
+
+  .eyebrow {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+    margin: 0 0 12px;
+  }
+
+  h1.title {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 42px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    margin: 0 0 10px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: var(--text-secondary);
+    margin: 0 0 8px;
+    max-width: 62ch;
+  }
+
+  .tag-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 20px 0 48px; }
+  .tag {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 100px;
+    background: var(--bg-surface);
+    border: 1px solid var(--stroke);
+    color: var(--text-secondary);
+  }
+
+  section.stage { margin-bottom: 56px; }
+
+  h2.stage-title {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: clamp(22px, 3vw, 26px);
+    line-height: 1.3;
+    text-wrap: balance;
+    margin: 0 0 28px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--stroke);
+  }
+
+  h3.block-title {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+    margin: 32px 0 12px;
+  }
+
+  p { margin: 0 0 16px; max-width: 66ch; }
+  p:last-child { margin-bottom: 0; }
+
+  code {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+    font-size: 0.88em;
+    background: var(--bg-quiet);
+    border: 1px solid var(--stroke-quiet);
+    border-radius: 5px;
+    padding: 1px 6px;
+    color: var(--text-primary);
+  }
+
+  .callout {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    flex-wrap: wrap;
+    background: var(--accent-wash);
+    border: 1px solid var(--accent-wash-strong);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 20px 0 24px;
+  }
+  .callout.bad { background: var(--bad-wash); border-color: color-mix(in srgb, var(--bad) 30%, transparent); }
+  .callout-stat {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--accent-deep);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+  .callout.bad .callout-stat { color: var(--bad); }
+  .callout-text { font-size: 15px; color: var(--text-primary); margin: 0; max-width: 44ch; }
+  .callout-text b { font-weight: 700; }
+
+  .compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 20px 0 24px;
+  }
+  @media (max-width: 560px) { .compare { grid-template-columns: 1fr; } }
+  .compare-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--stroke);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .compare-card .k {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin: 0 0 8px;
+  }
+  .compare-card .v {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .compare-card p { font-size: 14px; color: var(--text-secondary); margin: 0; }
+
+  ul.aside-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  ul.aside-list li {
+    position: relative;
+    padding-left: 20px;
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    max-width: 66ch;
+  }
+  ul.aside-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-tertiary);
+  }
+  ul.aside-list li b { color: var(--text-primary); font-weight: 700; }
+  ul.aside-list li code { font-size: 0.86em; }
+
+  .quiet-box {
+    background: var(--bg-quiet);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 20px 0 24px;
+  }
+
+  .quote {
+    font-style: italic;
+    color: var(--text-secondary);
+    border-left: 3px solid var(--stroke);
+    padding-left: 16px;
+    margin: 0 0 16px;
+  }
+
+  .audit {
+    margin-top: 64px;
+    background: var(--bg-surface);
+    border: 1px solid var(--stroke);
+    border-radius: 20px;
+    padding: 32px 32px 8px;
+  }
+  .audit h2 {
+    font-family: Unbounded, Raleway, system-ui, sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    margin: 0 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .audit h2::before { content: "✓"; color: var(--good); font-size: 16px; }
+  .audit ul {
+    list-style: none;
+    margin: 0 0 24px;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .audit li {
+    font-size: 14.5px;
+    color: var(--text-secondary);
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--stroke-quiet);
+  }
+  .audit li:last-child { border-bottom: none; padding-bottom: 0; }
+  .audit li b { color: var(--text-primary); font-weight: 700; }
+
+  footer {
+    margin-top: 40px;
+    font-size: 12.5px;
+    color: var(--text-tertiary);
+    text-align: center;
+  }
+</style>
+
+<div class="page">
+
+  <p class="eyebrow">Обоснование решений · этапы 1 и 2</p>
+  <h1 class="title">Диагноз «ЛабКомфорт»</h1>
+  <p class="subtitle">Почему на встрече продажи предлагаю «Присутствие», а в отчёте через месяц честно
+    называю провал по «Чистке Авито» — весь ход мыслей, включая места, где сам ошибался.</p>
+  <div class="tag-row">
+    <span class="tag">cl-01 / lab-1</span>
+    <span class="tag">Москва</span>
+    <span class="tag">медицинская лаборатория</span>
+    <span class="tag">Точка Роста · Ирина</span>
+  </div>
+
+  <section class="stage">
+    <h2 class="stage-title">Этап 1 — экран продажи</h2>
+
+    <h3 class="block-title">С чего начал</h3>
+    <p>В архиве примерно в 50 раз больше данных, чем нужно для решения — это прямо сказано в
+      <code>README.md</code>: 45 полей на клиента, 20 полей на заявку, плюс данные о присутствии в
+      сети. Первым делом отсеял явный шум: ИНН, этаж, тип кассы, парковку и прочие 22 клиента, к
+      которым я всё равно не еду завтра. Из 45 полей клиента реально значимых — 14, они прямо
+      перечислены в <code>api.md</code>, дальше смотрел только на них.</p>
+
+    <h3 class="block-title">Ловушка, в которую чуть не влетел</h3>
+    <p>В карточке клиента (<code>GET /clients</code>) есть поля <code>service_sold</code>,
+      <code>promise</code>, <code>service_started</code> — это факты про уже произошедшую месяц назад
+      продажу «Чистки Авито». Задание прямо предупреждает не путать их с диагнозом для завтрашней
+      встречи. Но есть ловушка серьёзнее, которую нигде явно не проговорили: сам
+      <code>GET /clients</code> для этого клиента отдаёт уже текущее состояние — то есть состояние
+      <b>после</b> месяца работ, а не то, что было на момент продажи.</p>
+    <p>Проверил это перекрёстно: <code>reviews_unanswered</code> в <code>/clients</code> равен 98, и
+      это буквально совпадает с полем <code>after.reviews_unanswered</code> в
+      <code>/history/cl-01</code>, тогда как <code>before.reviews_unanswered</code> там же — 137. Если
+      бы я взял цифры из <code>/clients</code> напрямую для диагноза «до старта работ», я бы по факту
+      показал владельцу уже улучшенную картину. Поэтому для этапа 1 источник — только
+      <code>history.before</code>, а не текущий срез.</p>
+
+    <h3 class="block-title">Что нашёл: две конкурирующие проблемы</h3>
+    <p>Посчитал обе, чтобы сравнить по весу, а не выбирать на глаз:</p>
+
+    <div class="compare">
+      <div class="compare-card">
+        <p class="k">Видимость в картах</p>
+        <p class="v">0 / 932</p>
+        <p>Ни разу в топ-10 из 932 отслеживаемых запросов. Лидер по тем же запросам виден 746 раз.
+          Цифра не сдвинулась и после месяца работ — проблема застарелая.</p>
+      </div>
+      <div class="compare-card">
+        <p class="k">Мусор в заявках с Авито</p>
+        <p class="v">6 / 11</p>
+        <p>54,5% заявок с Авито — мусор (до старта работ). Реальная проблема, но на выборке всего в
+          11 заявок за два месяца по одному каналу.</p>
+      </div>
+    </div>
+
+    <h3 class="block-title">Почему видимость, а не Авито</h3>
+    <p>Видимость — это отсутствие бизнеса в поиске вообще, для всех 932 отслеживаемых запросов.
+      Авито-мусор — проблема качества уже идущего, но небольшого потока по одному каналу. Если
+      бизнеса не видно в принципе, разговор про качество тех немногих заявок, что всё же приходят,
+      вторичен.</p>
+
+    <div class="callout">
+      <div class="callout-stat">0/932</div>
+      <p class="callout-text">Предлагаю <b>«Присутствие», 12 000 ₽/мес</b>. «Чистку Авито» (8 000 ₽/мес)
+        называю явно и объясняю, почему не она — как и просит критерий «отвергнутый вариант назван».</p>
+    </div>
+
+    <h3 class="block-title">Что сознательно не показал и почему</h3>
+    <ul class="aside-list">
+      <li><b>Общий рейтинг (4,08)</b> — он неплохой, и если вынести его на экран, это ослабит посыл
+        («раз рейтинг хороший, в чём проблема?»), хотя реальная проблема не в качестве, а в том, что
+        бизнес физически не находят.</li>
+      <li><b>Рыночный потенциал в деньгах</b> (~13,1 млн ₽ доступного объёма в районе) — это общий
+        потенциал по всем игрокам района, а не гарантированная сумма именно этому бизнесу. Показывать
+        это значило бы неявно обещать деньги, которых мы не гарантируем.</li>
+      <li><b>SWOT и тексты отзывов</b> — качественные данные, не сводятся к одной величине, раздули бы
+        вывод до нескольких тезисов вместо одного.</li>
+      <li><b>Имя конкурента-лидера</b> — специально не называю, потому что его физически нет в
+        данных. <code>leader_top10</code> — анонимное число, а ручка <code>/competitors</code>
+        возвращает вообще других клиентов агентства (другой город, другая ниша), не реального
+        конкурента по этим запросам. Написать придуманное имя значило бы соврать.</li>
+      <li><b>Полный дашборд метрик</b> — задание прямо просит один явный вывод словами, а не набор
+        графиков, поэтому на экране один заголовок с одной цифрой-акцентом (0/932), а не таблица из
+        десятка показателей.</li>
+    </ul>
+  </section>
+
+  <section class="stage">
+    <h2 class="stage-title">Этап 2 — экран отчёта</h2>
+
+    <h3 class="block-title">Тот же слой данных, другой вывод</h3>
+    <p>Экран 2 переиспользует ту же логику загрузки (<code>app.js</code>), но смотрит на другие поля:
+      теперь уже можно и нужно использовать <code>service_sold</code>, <code>promise</code>,
+      <code>service_started</code> — они по условию относятся именно к этому этапу.</p>
+
+    <h3 class="block-title">Обещание было составным — и обе части не выполнены полностью</h3>
+    <p class="quote">«За месяц ответить на все отзывы и снизить долю мусорных обращений вдвое.»</p>
+
+    <div class="compare">
+      <div class="compare-card">
+        <p class="k">Отзывы без ответа</p>
+        <p class="v">137 → 98</p>
+        <p>Улучшение есть, но это не «все» — 98 всё ещё висят без ответа.</p>
+      </div>
+      <div class="compare-card">
+        <p class="k">Мусор на Авито</p>
+        <p class="v" style="color:var(--bad)">54,5% → 69,2%</p>
+        <p>Готового поля «было/стало» для этого в API нет — разрезал заявки по дате
+          <code>service_started</code> сам.</p>
+      </div>
+    </div>
+
+    <div class="callout bad">
+      <div class="callout-stat">↑ рост</div>
+      <p class="callout-text">Обещали снизить долю мусора вдвое. По факту она <b>выросла</b> — по всем
+        каналам с 38,9% до 56,3%, конкретно на Авито (где и должна была идти работа) — с 54,5% до
+        69,2%.</p>
+    </div>
+
+    <p>Оговорка, которую держу в голове и вынес в интерфейс: выборки маленькие (18 заявок до, 16
+      после), поэтому это не строгая статистика, а ясный по направлению сигнал — обещанного снижения
+      нет, есть рост.</p>
+
+    <h3 class="block-title">Почему не упомянул проблему с видимостью на этом экране</h3>
+    <p>Специально не стал приплетать находку из этапа 1 (видимость) в отчёт по «Чистке Авито» — это
+      разные, несвязанные истории (видимость не была частью обещания по этой услуге), а критерий
+      этапа 2 требует «сравнение с обещанием, а не абстрактную динамику». Если понадобится — это тема
+      для отдельного разговора с владельцем, а не для этого отчёта.</p>
+
+    <h3 class="block-title">Мелкий, но реальный технический нюанс</h3>
+    <div class="quiet-box">
+      <p style="margin:0">Пока проверял состояние <code>stale</code> («площадка не ответила») на
+        экране 2, обнаружил, что мок-сервер поддерживает этот статус только для ручек
+        <code>/company/{id}/...</code>, а не для <code>/clients</code>, <code>/history</code>,
+        <code>/leads</code>, которые использую для отчёта. Добавил ещё один осмысленный запрос —
+        карточку компании (<code>/company/lab-1</code>) — она и так даёт третью метку времени сбора
+        данных для честности «на чём основано», и заодно закрывает эту дыру, а не притворяется, что
+        её нет.</p>
+    </div>
+  </section>
+
+  <div class="audit">
+    <h2>Как проверял, а не просто доверял агенту</h2>
+    <ul>
+      <li><b>Пересчитывал каждое ключевое число через <code>curl</code></b> к тому же API, которым
+        пользуется экран, а не верил пересказу.</li>
+      <li><b>Поймал и потребовал исправить ошибку</b> с «0 из 10» → «0 из 932» — знаменатель считался
+        неверно в первой версии.</li>
+      <li><b>Проверил вручную все 5 состояний API</b> на обоих экранах через отладочные ссылки.</li>
+      <li><b>Убедился, что связка <code>cl-01 = lab-1</code></b> подтверждается тремя независимыми
+        полями, а не только строчкой в документации.</li>
+      <li><b>Проверил архив на скрытые инструкции</b>, нацеленные на ИИ-агента (prompt injection) —
+        ничего не нашёл, но стоило убедиться.</li>
+    </ul>
+  </div>
+
+  <footer>ЛабКомфорт · cl-01 / lab-1 · Точка Роста</footer>
+
+</div>
